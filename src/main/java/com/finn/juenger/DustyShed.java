@@ -16,7 +16,7 @@ public class DustyShed {
     static File input = new File("src/main/resources/idList.txt");
 
     static void main() throws FileNotFoundException {
-        int[] ids = get3LeastCommonIDs(getAmountOfIDs(input));
+        int[] ids = get3MostCommonIDs(getAmountOfIDs(input));
         println(Arrays.toString(ids));
         int result = 1;
         for (int id : ids) {
@@ -49,7 +49,8 @@ public class DustyShed {
             } else if (result[2] == 0) {
                 result[2] = i;
             } else if ((ids.get(i) > ids.get(result[0]) || ids.get(i) > ids.get(result[1])) || ids.get(i) > ids.get(result[2])) {
-                result[getLowestItemIndex(result)] = i;
+                int[] a = {ids.get(result[0]), ids.get(result[1]), ids.get(result[2])};
+                result[getLowestItemIndex(a)] = i;
             }
         }
         return result;
@@ -65,7 +66,8 @@ public class DustyShed {
             } else if (result[2] == 0) {
                 result[2] = i;
             } else if ((ids.get(i) < ids.get(result[0]) || ids.get(i) < ids.get(result[1])) || ids.get(i) < ids.get(result[2])) {
-                result[getHighestItemIndex(result)] = i;
+                int[] a = {ids.get(result[0]), ids.get(result[1]), ids.get(result[2])};
+                result[getHighestItemIndex(a)] = i;
             }
         }
         return result;
